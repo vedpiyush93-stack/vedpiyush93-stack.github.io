@@ -102,10 +102,12 @@ a{color:inherit}
 :root[data-theme="dark"] .ico-sun{display:block}
 
 /* ════ hero ═══════════════════════════════════════════════════════════ */
-.hero{position:relative; scroll-margin-top:70px; min-height:min(74svh, 700px); display:flex; align-items:center;
-  padding:130px 0 96px}
-@media (max-width:640px){ .hero{min-height:auto; padding:104px 0 68px} }
-.hero .wrap{position:relative; z-index:2}
+.hero{position:relative; scroll-margin-top:70px; min-height:min(58svh, 520px); display:flex; align-items:center;
+  padding:112px 0 68px}
+@media (max-width:640px){ .hero{min-height:auto; padding:96px 0 56px} }
+/* .wrap is a flex item here, so it must be told to fill — otherwise it shrinks
+   to content width and the hero falls out of the page's left grid line. */
+.hero .wrap{position:relative; z-index:2; width:100%}
 .avail{display:inline-flex; align-items:center; gap:9px; padding:6px 14px 6px 11px;
   border:1px solid var(--line); border-radius:100px; background:var(--scrim);
   backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
@@ -115,14 +117,14 @@ a{color:inherit}
 .pulse span:first-child{animation:ping 2.8s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{0%{transform:scale(1);opacity:.7} 70%,100%{transform:scale(2.8);opacity:0}}
 @media (prefers-reduced-motion: reduce){ .pulse span:first-child{animation:none} }
-h1.name{font-size:clamp(54px,10vw,132px); line-height:.92; letter-spacing:-.042em; font-weight:600}
+h1.name{font-size:clamp(38px,5.4vw,72px); line-height:1.02; letter-spacing:-.03em; font-weight:600}
 h1.name .deg{display:block; font-family:"JetBrains Mono",ui-monospace,monospace;
-  font-size:clamp(10px,1.15vw,12.5px); font-weight:500; letter-spacing:.24em;
-  text-transform:uppercase; color:var(--accent); line-height:1.5; margin-bottom:26px}
-.thesis{font-family:"Newsreader",Georgia,"Times New Roman",serif; font-size:clamp(21px,2.6vw,31px);
-  line-height:1.36; margin-top:28px; max-width:19ch; font-weight:400; letter-spacing:-.012em}
+  font-size:clamp(10px,1.05vw,11.5px); font-weight:500; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--accent); line-height:1.5; margin-bottom:16px}
+.thesis{font-family:"Newsreader",Georgia,"Times New Roman",serif; font-size:clamp(19px,2.1vw,25px);
+  line-height:1.4; margin-top:22px; max-width:34ch; font-weight:400; letter-spacing:-.012em}
 .thesis em{font-style:italic; color:var(--accent)}
-.links{display:flex; flex-wrap:wrap; gap:9px; margin-top:34px}
+.links{display:flex; flex-wrap:wrap; gap:9px; margin-top:28px}
 .lnk{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:7px;
   text-decoration:none; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:12.5px;
   border:1px solid var(--line); background:var(--scrim); color:var(--ink);
@@ -135,18 +137,18 @@ h1.name .deg{display:block; font-family:"JetBrains Mono",ui-monospace,monospace;
 .lnk.primary svg{opacity:.9}
 
 /* ════ sections ═══════════════════════════════════════════════════════ */
-section.blk{padding:96px 0; border-top:1px solid var(--line-soft); background:var(--ground);
+section.blk{padding:74px 0; border-top:1px solid var(--line-soft); background:var(--ground);
   scroll-margin-top:70px}
-@media (max-width:640px){ section.blk{padding:64px 0} }
-.sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:40px; flex-wrap:wrap}
+@media (max-width:640px){ section.blk{padding:52px 0} }
+.sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:32px; flex-wrap:wrap}
 .sec-head h2{font-size:clamp(34px,4.6vw,52px); letter-spacing:-.03em}
 .sec-head .label{margin-left:auto}
-.sec-note{color:var(--ink-mid); max-width:62ch; margin:-24px 0 44px; font-size:17.5px}
+.sec-note{color:var(--ink-mid); max-width:72ch; margin:-18px 0 34px; font-size:17px}
 .sec-note a{color:var(--accent); text-underline-offset:3px}
 
 /* ════ five systems — inline, normal flow, no scroll hijack ═══════════ */
-.sys{display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
-  gap:56px; align-items:center; padding:52px 0; border-top:1px solid var(--line-soft)}
+.sys{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:48px; align-items:center; padding:40px 0; border-top:1px solid var(--line-soft)}
 .sys:first-of-type{border-top:0; padding-top:8px}
 .sys:nth-child(even) .sys-text{order:2}
 .sys:nth-child(even) .sys-viz{order:1}
@@ -167,7 +169,7 @@ section.blk{padding:96px 0; border-top:1px solid var(--line-soft); background:va
   font-family:"JetBrains Mono",ui-monospace,monospace; font-size:12.5px; color:var(--scene)}
 .sys-metric b{width:6px; height:6px; border-radius:50%; background:var(--scene);
   display:block; box-shadow:0 0 10px var(--scene)}
-.sys-viz{position:relative; aspect-ratio:5/4; border-radius:13px; overflow:hidden;
+.sys-viz{position:relative; aspect-ratio:3/2; border-radius:13px; overflow:hidden;
   border:1px solid var(--line-soft); background:
     color-mix(in srgb, var(--paper) 70%, var(--ground))}
 @media (max-width:900px){ .sys-viz{aspect-ratio:16/11} }
@@ -203,7 +205,7 @@ section.blk{padding:96px 0; border-top:1px solid var(--line-soft); background:va
 
 
 /* ════ research threads — narrative first, code as evidence ═══════════ */
-.thread{padding:34px 0 30px; border-top:1px solid var(--line-soft); position:relative}
+.thread{padding:28px 0 24px; border-top:1px solid var(--line-soft); position:relative}
 .thread:first-of-type{border-top:0; padding-top:6px}
 .thread-head{display:grid; grid-template-columns:52px minmax(0,1fr); gap:0 22px; align-items:start}
 @media (max-width:640px){ .thread-head{grid-template-columns:1fr; gap:10px} }
@@ -302,7 +304,7 @@ section.blk{padding:96px 0; border-top:1px solid var(--line-soft); background:va
 
 
 /* ════ roles: industry & academic appointments ═══════════════════════ */
-.role{padding:30px 0; border-top:1px solid var(--line-soft)}
+.role{padding:26px 0; border-top:1px solid var(--line-soft)}
 .role:first-of-type{border-top:0; padding-top:4px}
 .role-head{display:flex; justify-content:space-between; align-items:baseline; gap:26px;
   flex-wrap:wrap; margin-bottom:6px}
@@ -328,7 +330,7 @@ section.blk{padding:96px 0; border-top:1px solid var(--line-soft); background:va
 
 /* ════ conferences ════════════════════════════════════════════════════ */
 .conf{display:grid; grid-template-columns:minmax(0,.42fr) minmax(0,1fr); gap:30px;
-  padding:28px 0; border-top:1px solid var(--line-soft); align-items:start}
+  padding:23px 0; border-top:1px solid var(--line-soft); align-items:start}
 .conf:first-of-type{border-top:0}
 @media (max-width:860px){ .conf{grid-template-columns:1fr; gap:12px; padding:24px 0} }
 .conf-venue{display:flex; flex-direction:column; gap:6px}
@@ -345,7 +347,7 @@ section.blk{padding:96px 0; border-top:1px solid var(--line-soft); background:va
 .conf .auth b{color:var(--ink-mid); font-weight:600}
 .conf .what{font-size:16.5px; color:var(--ink-mid); line-height:1.64}
 /* ════ talks / consulting / service ══════════════════════════════════ */
-.talk{display:grid; grid-template-columns:126px minmax(0,1fr); gap:24px; padding:20px 0;
+.talk{display:grid; grid-template-columns:126px minmax(0,1fr); gap:24px; padding:17px 0;
   border-bottom:1px solid var(--line-soft)}
 .talk:first-of-type{border-top:1px solid var(--line-soft)}
 @media (max-width:640px){ .talk{grid-template-columns:1fr; gap:6px} }
@@ -390,7 +392,7 @@ section.blk{padding:96px 0; border-top:1px solid var(--line-soft); background:va
   border:1px solid var(--line-soft); border-radius:12px; overflow:hidden; margin-bottom:46px}
 @media (max-width:760px){ .teach-stats{grid-template-columns:repeat(2,1fr)} }
 .course{display:grid; grid-template-columns:minmax(0,.44fr) minmax(0,1fr); gap:28px;
-  padding:26px 0; border-top:1px solid var(--line-soft); align-items:start}
+  padding:22px 0; border-top:1px solid var(--line-soft); align-items:start}
 .course:first-of-type{border-top:0}
 @media (max-width:820px){ .course{grid-template-columns:1fr; gap:12px; padding:22px 0} }
 .course-id{display:flex; flex-direction:column; gap:7px}
@@ -411,22 +413,22 @@ section.blk{padding:96px 0; border-top:1px solid var(--line-soft); background:va
 
 /* ── featured workshop ─────────────────────────────────────────────── */
 .workshop{background:var(--paper); border:1px solid var(--line-soft); border-radius:14px;
-  padding:clamp(28px,3.4vw,42px); margin-top:56px}
+  padding:clamp(24px,2.6vw,32px); margin-top:44px}
 .wk-head{display:flex; justify-content:space-between; align-items:baseline; gap:24px;
   flex-wrap:wrap; margin-bottom:8px}
 .wk-head h3{font-family:"Newsreader",Georgia,serif; font-size:clamp(23px,2.7vw,30px);
   font-weight:600; letter-spacing:-.02em}
 .wk-meta{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11.5px;
   letter-spacing:.09em; text-transform:uppercase; color:var(--accent); white-space:nowrap}
-.wk-lead{color:var(--ink-mid); font-size:17px; line-height:1.66; max-width:74ch; margin-bottom:24px}
+.wk-lead{color:var(--ink-mid); font-size:16.5px; line-height:1.62; max-width:88ch; margin-bottom:20px}
 .wk-days{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-soft);
   border:1px solid var(--line-soft); border-radius:10px; overflow:hidden}
 @media (max-width:820px){ .wk-days{grid-template-columns:1fr} }
-.wk-day{background:var(--raise); padding:22px}
+.wk-day{background:var(--raise); padding:18px}
 .wk-day .d{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:10.5px;
   letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px}
 .wk-day h4{font-family:"Source Sans 3",sans-serif; font-size:16px; font-weight:600; margin-bottom:7px}
-.wk-day p{font-size:15.5px; color:var(--ink-mid); line-height:1.58}
+.wk-day p{font-size:15px; color:var(--ink-mid); line-height:1.54}
 .uni-head{display:flex; align-items:center; gap:14px; margin:44px 0 6px}
 .uni-head h3{font-family:"Source Sans 3",sans-serif; font-size:13px; font-weight:600;
   letter-spacing:.09em; text-transform:uppercase; white-space:nowrap}
@@ -877,8 +879,8 @@ footer a:hover{color:var(--accent)}
       <h2>Research threads</h2>
       <span class="label">Question &rarr; approach &rarr; finding</span>
     </div>
-    <p class="sec-note rv">Each thread is backed by a public repository — 356 notebooks committed with their
-      outputs intact, so figures and result tables read without running anything.</p>
+    <p class="sec-note rv">Each thread is backed by a public repository, with notebook outputs committed so figures and
+      result tables read without running anything.</p>
 
     <article class="thread rv">
       <div class="thread-head">
@@ -1175,11 +1177,7 @@ footer a:hover{color:var(--accent)}
         <h3>Machine Learning and Deep Learning with Gene Sequences</h3>
         <span class="wk-meta">Designed &amp; led &middot; March 2023</span>
       </div>
-      <p class="wk-lead">A three-day workshop for graduate students and postdoctoral researchers in the
-        <b>UNL Department of Food Science</b>. The audience had deep domain expertise in microbiology and none in
-        deep learning, so the workshop was built backwards from a question they already cared about — what substrate
-        does this gene cluster act on — rather than forwards from architectures. Every method was introduced only
-        once it was needed to answer that.</p>
+      <p class="wk-lead">Three days for graduate students and postdocs in the <b>UNL Department of Food Science</b> — an audience with deep microbiology expertise and no deep learning. Built backwards from a question they already cared about (what substrate does this gene cluster act on) rather than forwards from architectures, so each method arrived only when it was needed.</p>
       <div class="wk-days">
         <div class="wk-day"><div class="d">Day one</div><h4>Sequences as language</h4>
           <p>Why a gene cluster can be treated as a sentence, and what that buys you. Tokenisation choices and the
@@ -1219,11 +1217,9 @@ footer a:hover{color:var(--accent)}
 
 <section class="blk" id="talks">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Invited talks &amp; workshops</h2>
+    <div class="sec-head rv"><h2>Invited talks</h2>
       <span class="label">Seven talks &middot; nine venues &middot; 2018–2026</span></div>
-    <p class="sec-note rv">Invited to speak at a national laboratory, at other universities' seminars, and to
-      domain departments outside statistics — where the job is to make a method land for an audience that does not
-      share your vocabulary.</p>
+    <p class="sec-note rv">Invited to speak at a national laboratory, at other universities' seminars and to domain departments outside statistics — where the job is to make a method land for an audience that does not share your vocabulary. The three-day workshop I designed is described under <a href="#track">Teaching</a>.</p>
 
     <p class="sub-head rv">Invited talks &amp; seminars</p>
     <div>
@@ -1250,12 +1246,6 @@ footer a:hover{color:var(--accent)}
         <p class="venue">Department of Statistics Seminar, <b>University of Nebraska–Lincoln</b>; and <b>Syngenta</b> Statistics and Data Science Student Seminar</p><p class="co">Delivered at a university and in industry</p></div></article>
     </div>
 
-    <p class="sub-head rv">Workshops delivered</p>
-    <div>
-      <article class="talk rv"><span class="tw">Mar 2023</span><div>
-        <h3>Machine Learning and Deep Learning with Gene Sequences<span class="flag">Designed &amp; led</span></h3>
-        <p class="venue">Department of Food Science, <b>University of Nebraska–Lincoln</b></p><p class="co">Three-day workshop for graduate students and postdoctoral researchers</p></div></article>
-    </div>
 
     <p class="sub-head rv">Poster presentations</p>
     <div>
