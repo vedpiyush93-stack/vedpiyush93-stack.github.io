@@ -604,7 +604,7 @@ footer a:hover{color:var(--accent)}
       <div class="sys-text">
         <div class="sys-idx"><span class="num">03</span><span class="rule"></span><span class="eyebrow">Computational biology</span></div>
         <h3>Reading genomes the way we read language</h3>
-        <p>Word2Vec, Doc2Vec and FastText embeddings trained over a large unsupervised microbiome corpus, then attention-based RNNs for interpretable multiclass substrate classification with very little labelled data — so the model shows which residues drove each call.</p>
+        <p>Gut bacteria digest complex sugars using clusters of genes that act together. Which sugar a given cluster targets normally has to be established in the lab. Treating a cluster as a sentence of gene &ldquo;words&rdquo; lets representations be learned from abundant unlabelled sequence, so the few laboratory-confirmed examples are spent on the classifier rather than on learning the vocabulary.</p>
         <span class="sys-metric"><b></b>Nucleic Acids Research &middot; Sensors &middot; Genetics</span>
       </div>
       <figure class="sys-viz"><canvas data-scene="2"></canvas></figure>
@@ -891,7 +891,7 @@ footer a:hover{color:var(--accent)}
           <dl class="qa">
             <dt>Question</dt><dd>Several deep learners are available for one prediction problem. How should they be combined so the result carries <b>calibrated uncertainty</b> — not just a point estimate?</dd>
             <dt>Approach</dt><dd>Treat the stacking weights as an unobserved <b>state</b> and update them with a Matrix Ensemble Kalman Filter, so the spread of the filter ensemble estimates predictive uncertainty directly.</dd>
-            <dt class="find">Finding</dt><dd>Matches transfer-learning accuracy while producing prediction intervals with <b>higher coverage and tighter width than Monte Carlo Dropout</b> — verified in simulation against known ground truth, on gene-sequence classification under positive-unlabelled supervision, and on multivariate ChEMBL targets.</dd>
+            <dt class="find">Finding</dt><dd>Matches transfer-learning accuracy while producing prediction intervals with <b>higher coverage and tighter width than Monte Carlo Dropout</b> — checked in simulation where the true answer is known by construction, on classifying which sugar a bacterial gene cluster digests, and on predicting several correlated chemical properties of a molecule at once.</dd>
           </dl>
           <div class="thread-out"><b>Outcome</b>Preprint <a href="https://arxiv.org/abs/2307.10436" target="_blank" rel="noopener">arXiv:2307.10436</a>; two manuscripts in preparation; dissertation chapters 2–4.</div>
           <div class="codeline">
@@ -917,9 +917,9 @@ footer a:hover{color:var(--accent)}
           <span class="label thread-eyebrow">With Argonne National Laboratory &middot; 2022–2023</span>
           <h3>Calibrated prediction for cancer drug response</h3>
           <dl class="qa">
-            <dt>Question</dt><dd>Does calibrated stacking still work when the base learners are <b>architecturally different</b>, rather than variations on one model?</dd>
-            <dt>Approach</dt><dd>Ported DeepCDR into a shared framework so DeepCDR and DualGCN could serve as arms of one stacker, then swept prior variance and ensemble size across a design grid.</dd>
-            <dt class="find">Finding</dt><dd>Interval quality holds as the arms diverge — closing the scalability question the earlier chapters leave open. Drug response is the right test: models are costly, biology is uncertain, and a point estimate without an interval is not actionable.</dd>
+            <dt>Question</dt><dd>Averaging works well when the models being averaged resemble each other. Does the uncertainty stay honest when they are <b>built differently</b>?</dd>
+            <dt>Approach</dt><dd>Two separately published deep-learning models predict how strongly a drug inhibits a tumour cell line, reading the same biology but organised differently. Both were brought into a shared framework so they could feed one stacker, then swept across ensemble size, prior variance, and which molecular measurements the models were given — mutations, gene expression, DNA methylation.</dd>
+            <dt class="find">Finding</dt><dd>Interval quality holds as the models diverge. Cancer drug response is the right place to test it: the models are expensive to train, the biology is genuinely uncertain, and a bare number with no error bar is not something a clinician can act on.</dd>
           </dl>
           <div class="codeline">
             <span class="ck">Code</span>
@@ -940,8 +940,8 @@ footer a:hover{color:var(--accent)}
           <h3>Interpretable sequence models for microbiome data</h3>
           <dl class="qa">
             <dt>Question</dt><dd>Polysaccharide utilisation loci are long gene-token sequences, labelled examples are scarce, and a black-box call is of little use to a biologist who needs to know <b>why</b>.</dd>
-            <dt>Approach</dt><dd>Train Word2Vec, Doc2Vec and FastText embeddings on a large <b>unsupervised</b> corpus so representation learning never consumes the scarce labels; classify with attention-based recurrent models on top.</dd>
-            <dt class="find">Finding</dt><dd>Interpretable multiclass classification from very little supervision — and the attention weights identify which regions of a cluster drove each call, turning a prediction into a testable hypothesis.</dd>
+            <dt>Approach</dt><dd>Learn representations from abundant <b>unlabelled</b> sequence with Word2Vec, Doc2Vec and FastText, so the scarce laboratory-confirmed labels are spent on the classifier. Two complementary routes: attention-based models benchmarked across tokenisation choices, and semi-supervised and metric-learning approaches built for the same label shortage.</dd>
+            <dt class="find">Finding</dt><dd>Usable predictions from very little supervision, and — critically — inspectable ones: the models expose which genes drove each call, so a prediction becomes a hypothesis a microbiologist can take to the bench. Applied to real communities, including the Unified Human Gastrointestinal Genome collection and a cow rumen dataset.</dd>
           </dl>
           <div class="thread-out"><b>Outcome</b>Published in <a href="https://doi.org/10.1093/nar/gkac1068" target="_blank" rel="noopener"><i>Nucleic Acids Research</i> 51(D1), D557–D563</a>.</div>
           <div class="codeline">
@@ -1027,7 +1027,7 @@ footer a:hover{color:var(--accent)}
           <h3>Separating objects that refuse to separate</h3>
           <dl class="qa">
             <dt>Question</dt><dd>How do you segment objects that are near-identical, touching and heavily overlapping — where colour cannot separate same-coloured neighbours and shape cannot distinguish a cluster from one large object?</dd>
-            <dt>Approach</dt><dd>Segment the cluster into single-object crops first, then classify those crops separately — which makes the two error sources addressable independently.</dd>
+            <dt>Approach</dt><dd>Classical image processing rather than deep learning, so every step is inspectable: automatic thresholding to separate objects from background, lighting evened out beforehand, and watershed segmentation — treating the image as a landscape and letting basins fill until they meet — to split a clump. A support vector machine then classifies each separated object.</dd>
             <dt class="find">Finding</dt><dd>The pipeline decomposes end-to-end error into <b>separation failure</b> versus <b>classification failure</b>. It became a teaching case study precisely because its failure modes are visible without computing any metric.</dd>
           </dl>
           <div class="codeline">
