@@ -9,7 +9,7 @@
 <meta property="og:title" content="Ved Piyush — PhD, Statistics">
 <meta property="og:description" content="Uncertainty quantification for deep learning, statistical machine learning for genomics, and generative AI. Candidate for tenure-track positions in Statistics and Data Science.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A100F'/%3E%3Cpath d='M4 21 L10 13 L14 17 L20 7 L28 12' fill='none' stroke='%2340E0C0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131316'/%3E%3Cpath d='M4 21 L10 13 L14 17 L20 7 L28 12' fill='none' stroke='%23E0808C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Source+Sans+3:ital,wght@0,300..700;1,400;1,600&display=swap" rel="stylesheet">
@@ -18,38 +18,40 @@
    Dark-first: the visualisations are the page, and luminous marks need a
    dark ground. The light theme swaps the roles consistently.           */
 :root, :root[data-theme="dark"]{
-  --ground:#070A12;
-  --paper:#0F1421;
-  --raise:#161C2B;
-  --line:#252D40;
-  --line-soft:#181E2C;
-  --ink:#EDF1F9;
-  --ink-mid:#A9B3C7;
-  --ink-soft:#737F97;
-  --accent:#63DFC0;
-  --accent-tint:rgba(99,223,192,.11);
-  --signal:#F5B871;
-  --signal-tint:rgba(245,184,113,.13);
-  --scrim:rgba(7,10,18,.76);
-  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 34px -16px rgba(0,0,0,.8);
-  --shadow-lift:0 2px 6px rgba(0,0,0,.5), 0 28px 56px -22px rgba(0,0,0,.9);
+  --ground:#131316;
+  --band:#191920;
+  --paper:#1C1C22;
+  --raise:#22222A;
+  --line:#33333E;
+  --line-soft:#232329;
+  --ink:#EDEBE6;
+  --ink-mid:#A6A4A0;
+  --ink-soft:#77757A;
+  --accent:#E0808C;
+  --accent-tint:rgba(224,128,140,.12);
+  --signal:#E8B76B;
+  --signal-tint:rgba(232,183,107,.13);
+  --scrim:rgba(19,19,22,.78);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 14px 36px -18px rgba(0,0,0,.85);
+  --shadow-lift:0 2px 6px rgba(0,0,0,.5), 0 30px 60px -24px rgba(0,0,0,.9);
 }
 :root[data-theme="light"]{
-  --ground:#F6F5F1;
-  --paper:#FFFFFF;
+  --ground:#F2F0EA;
+  --band:#E9E6DD;
+  --paper:#FBFAF7;
   --raise:#FFFFFF;
-  --line:#D6D4CB;
-  --line-soft:#E6E4DB;
-  --ink:#11151C;
-  --ink-mid:#4B5361;
-  --ink-soft:#6E7787;
-  --accent:#0B7A64;
-  --accent-tint:rgba(11,122,100,.09);
-  --signal:#A2601A;
-  --signal-tint:rgba(162,96,26,.11);
-  --scrim:rgba(246,245,241,.80);
-  --shadow:0 1px 2px rgba(17,21,28,.05), 0 12px 30px -16px rgba(17,21,28,.20);
-  --shadow-lift:0 2px 5px rgba(17,21,28,.07), 0 26px 50px -22px rgba(17,21,28,.28);
+  --line:#D6D2C6;
+  --line-soft:#E3DFD4;
+  --ink:#17181C;
+  --ink-mid:#54555C;
+  --ink-soft:#81818A;
+  --accent:#7E2E38;
+  --accent-tint:rgba(126,46,56,.09);
+  --signal:#9A6318;
+  --signal-tint:rgba(154,99,24,.11);
+  --scrim:rgba(242,240,234,.80);
+  --shadow:0 1px 2px rgba(23,24,28,.05), 0 14px 32px -18px rgba(23,24,28,.22);
+  --shadow-lift:0 2px 5px rgba(23,24,28,.07), 0 28px 54px -24px rgba(23,24,28,.3);
 }
 
 /* ════ base ═══════════════════════════════════════════════════════════ */
@@ -136,19 +138,62 @@ h1.name .deg{display:block; font-family:"JetBrains Mono",ui-monospace,monospace;
 .lnk.primary:hover{color:var(--ground); box-shadow:var(--shadow-lift), 0 0 30px -6px var(--accent)}
 .lnk.primary svg{opacity:.9}
 
+
+/* ════ editorial grid ════════════════════════════════════════════════
+   Sections are a two-column asymmetric grid: a narrow sticky rail
+   carrying an auto-numbered marker, and a wide content column. The rail
+   holds position while its section scrolls, so the page reads as one
+   numbered document rather than thirteen stacked blocks.              */
+body{counter-reset:sec}
+section.blk > .wrap{
+  display:grid; grid-template-columns:186px minmax(0,1fr); column-gap:56px; align-items:start;
+}
+section.blk > .wrap > *{grid-column:2}
+section.blk > .wrap > .sec-head{
+  grid-column:1; grid-row:1 / span 99;
+  position:sticky; top:92px; display:block; margin:0; align-self:start;
+}
+section.blk{counter-increment:sec}
+.sec-head::before{
+  content:counter(sec,decimal-leading-zero);
+  display:block; font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:11px; letter-spacing:.16em; color:var(--accent);
+  padding-bottom:9px; margin-bottom:13px; border-bottom:1px solid var(--line);
+}
+.sec-head h2{font-size:clamp(23px,2.1vw,29px); letter-spacing:-.022em; line-height:1.12}
+.sec-head .label{display:block; margin:12px 0 0; line-height:1.5; max-width:15em}
+@media (max-width:1040px){
+  section.blk > .wrap{grid-template-columns:1fr; column-gap:0}
+  section.blk > .wrap > *{grid-column:1}
+  section.blk > .wrap > .sec-head{grid-column:1; grid-row:auto; position:static; margin-bottom:30px}
+  .sec-head::before{display:inline-block; border-bottom:0; padding:0; margin:0 0 6px}
+  .sec-head .label{max-width:none}
+}
+/* alternating ground breaks the uniform scroll rhythm */
+section.blk:nth-of-type(even){background:var(--band)}
+section.blk:nth-of-type(even) .stat,
+section.blk:nth-of-type(even) .proj,
+section.blk:nth-of-type(even) .award,
+section.blk:nth-of-type(even) .bcard,
+section.blk:nth-of-type(even) .svc-card,
+section.blk:nth-of-type(even) .repo,
+section.blk:nth-of-type(even) .edu-item,
+section.blk:nth-of-type(even) .workshop,
+section.blk:nth-of-type(even) .contact-in{background:var(--ground)}
+section.blk:nth-of-type(even) .edu-item.primary{background:var(--paper)}
 /* ════ sections ═══════════════════════════════════════════════════════ */
 section.blk{padding:74px 0; border-top:1px solid var(--line-soft); background:var(--ground);
   scroll-margin-top:70px}
 @media (max-width:640px){ section.blk{padding:52px 0} }
-.sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:32px; flex-wrap:wrap}
+.sec-head{margin-bottom:32px}
 .sec-head h2{font-size:clamp(34px,4.6vw,52px); letter-spacing:-.03em}
-.sec-head .label{margin-left:auto}
-.sec-note{color:var(--ink-mid); max-width:72ch; margin:-18px 0 34px; font-size:17px}
+
+.sec-note{color:var(--ink-mid); max-width:68ch; margin:0 0 34px; font-size:17px}
 .sec-note a{color:var(--accent); text-underline-offset:3px}
 
 /* ════ five systems — inline, normal flow, no scroll hijack ═══════════ */
-.sys{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  gap:48px; align-items:center; padding:40px 0; border-top:1px solid var(--line-soft)}
+.sys{display:grid; grid-template-columns:1fr 1fr;
+  gap:40px; align-items:center; padding:34px 0; border-top:1px solid var(--line-soft)}
 .sys:first-of-type{border-top:0; padding-top:8px}
 .sys:nth-child(even) .sys-text{order:2}
 .sys:nth-child(even) .sys-viz{order:1}
@@ -157,10 +202,10 @@ section.blk{padding:74px 0; border-top:1px solid var(--line-soft); background:va
   .sys:nth-child(even) .sys-text{order:1}
   .sys:nth-child(even) .sys-viz{order:2}
 }
-.sys-idx{display:flex; align-items:center; gap:12px; margin-bottom:16px}
+.sys-idx{display:flex; align-items:center; gap:12px; margin-bottom:14px}
 .sys-idx .num{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11.5px; font-weight:600;
   letter-spacing:.1em; color:var(--scene)}
-.sys-idx .rule{width:52px; height:1px; background:linear-gradient(to right,var(--scene),transparent)}
+.sys-idx .rule{width:26px; height:2px; background:var(--scene); border-radius:1px}
 .sys-idx .eyebrow{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:10.5px; letter-spacing:.16em;
   text-transform:uppercase; color:var(--ink-soft)}
 .sys-text h3{font-size:clamp(27px,3.3vw,38px); letter-spacing:-.026em; margin-bottom:14px}
@@ -169,7 +214,7 @@ section.blk{padding:74px 0; border-top:1px solid var(--line-soft); background:va
   font-family:"JetBrains Mono",ui-monospace,monospace; font-size:12.5px; color:var(--scene)}
 .sys-metric b{width:6px; height:6px; border-radius:50%; background:var(--scene);
   display:block; box-shadow:0 0 10px var(--scene)}
-.sys-viz{position:relative; aspect-ratio:3/2; border-radius:13px; overflow:hidden;
+.sys-viz{position:relative; aspect-ratio:4/3; border-radius:13px; overflow:hidden;
   border:1px solid var(--line-soft); background:
     color-mix(in srgb, var(--paper) 70%, var(--ground))}
 @media (max-width:900px){ .sys-viz{aspect-ratio:16/11} }
@@ -580,9 +625,9 @@ footer a:hover{color:var(--accent)}
       <span class="label">Methodology &rarr; application</span>
     </div>
 
-    <article class="sys rv" style="--scene:#40E0C0">
+    <article class="sys rv" style="--scene:#5FD3C4">
       <div class="sys-text">
-        <div class="sys-idx"><span class="num">01</span><span class="rule"></span><span class="eyebrow">Forecasting</span></div>
+        <div class="sys-idx"><span class="rule"></span><span class="eyebrow">Forecasting</span></div>
         <h3>Every forecast ships with its error bars</h3>
         <p>A weighted ensemble of ARIMA, ETS, regression and tree-based learners predicting IBM's global revenue across business units — delivering intervals, not just point estimates. Built on statsmodels, pmdarima, statsforecast and scikit-learn, with ensemble weights optimised per unit against held-out validation.</p>
         <span class="sys-metric"><b></b>$62B revenue under forecast</span>
@@ -590,9 +635,9 @@ footer a:hover{color:var(--accent)}
       <figure class="sys-viz"><canvas data-scene="0"></canvas></figure>
     </article>
 
-    <article class="sys rv" style="--scene:#F0A84A">
+    <article class="sys rv" style="--scene:#E8B76B">
       <div class="sys-text">
-        <div class="sys-idx"><span class="num">02</span><span class="rule"></span><span class="eyebrow">Doctoral research</span></div>
+        <div class="sys-idx"><span class="rule"></span><span class="eyebrow">Doctoral research</span></div>
         <h3>A Kalman filter that stacks deep learners</h3>
         <p>My dissertation: a Matrix Ensemble Kalman Filter multi-arm neural network that combines several deep learners in situ — matching transfer-learning accuracy while producing tighter prediction intervals at higher coverage than Monte Carlo Dropout. Applied to cancer drug-response prediction with Argonne National Laboratory.</p>
         <span class="sys-metric"><b></b>PhD, Statistics &middot; Nebraska 2023</span>
@@ -600,9 +645,9 @@ footer a:hover{color:var(--accent)}
       <figure class="sys-viz"><canvas data-scene="1"></canvas></figure>
     </article>
 
-    <article class="sys rv" style="--scene:#F2668F">
+    <article class="sys rv" style="--scene:#E0808C">
       <div class="sys-text">
-        <div class="sys-idx"><span class="num">03</span><span class="rule"></span><span class="eyebrow">Computational biology</span></div>
+        <div class="sys-idx"><span class="rule"></span><span class="eyebrow">Computational biology</span></div>
         <h3>Reading genomes the way we read language</h3>
         <p>Gut bacteria digest complex sugars using clusters of genes that act together. Which sugar a given cluster targets normally has to be established in the lab. Treating a cluster as a sentence of gene &ldquo;words&rdquo; lets representations be learned from abundant unlabelled sequence, so the few laboratory-confirmed examples are spent on the classifier rather than on learning the vocabulary.</p>
         <span class="sys-metric"><b></b>Nucleic Acids Research &middot; Sensors &middot; Genetics</span>
@@ -610,9 +655,9 @@ footer a:hover{color:var(--accent)}
       <figure class="sys-viz"><canvas data-scene="2"></canvas></figure>
     </article>
 
-    <article class="sys rv" style="--scene:#5AA8F0">
+    <article class="sys rv" style="--scene:#7BAEE8">
       <div class="sys-text">
-        <div class="sys-idx"><span class="num">04</span><span class="rule"></span><span class="eyebrow">Retrieval-augmented generation</span></div>
+        <div class="sys-idx"><span class="rule"></span><span class="eyebrow">Retrieval-augmented generation</span></div>
         <h3>Eight thousand people, one grounded answer</h3>
         <p>An enterprise RAG assistant built end to end — data scoping, web scraping, ingestion into Milvus and FAISS, and a benchmark of open-source against proprietary foundation models on retrieval quality, latency and cost-performance.</p>
         <span class="sys-metric"><b></b>8,000+ IBM employees served</span>
@@ -620,9 +665,9 @@ footer a:hover{color:var(--accent)}
       <figure class="sys-viz"><canvas data-scene="3"></canvas></figure>
     </article>
 
-    <article class="sys rv" style="--scene:#A98CF5">
+    <article class="sys rv" style="--scene:#A99BE8">
       <div class="sys-text">
-        <div class="sys-idx"><span class="num">05</span><span class="rule"></span><span class="eyebrow">Agentic AI</span></div>
+        <div class="sys-idx"><span class="rule"></span><span class="eyebrow">Agentic AI</span></div>
         <h3>Agents that hand work to each other</h3>
         <p>A multi-agent orchestrator for IBM's marketing teams. It ingests raw event material — prospectuses, briefs, supporting assets — and coordinates tool calls across a multi-turn pipeline of upload, multi-format extraction, embedding and retrieval-augmented generation, so the copy it produces stays grounded in the source documents rather than invented.</p>
         <span class="sys-metric"><b></b>Deployed for IBM marketing teams</span>
@@ -1444,8 +1489,8 @@ footer a:hover{color:var(--accent)}
   function rng(seed){ return function(){ seed=(seed*1664525+1013904223)&0x7fffffff; return seed/0x7fffffff; }; }
   function gauss(r){ var u=0,v=0; while(u===0)u=r(); while(v===0)v=r();
     return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
-  var HUE=['#63DFC0','#F5B871','#F2789F','#6BB6F2','#A98CF5'];
-  var HUE_L=['#0B7A64','#9A5A12','#B03763','#1D6FB8','#6A4BC4'];
+  var HUE=['#5FD3C4','#E8B76B','#E0808C','#7BAEE8','#A99BE8'];
+  var HUE_L=['#0C6E5E','#8A5714','#7E2E38','#245F9E','#5A4BA8'];
   function hue(i){ return document.documentElement.getAttribute('data-theme')==='light'?HUE_L[i]:HUE[i]; }
   function alpha(hex,a){
     var n=parseInt(hex.slice(1),16);
