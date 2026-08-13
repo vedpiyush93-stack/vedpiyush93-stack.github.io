@@ -1,0 +1,7 @@
+# personal source documents — not for publication
+data/
+
+# stray local clone artifacts
+old/
+
+.DS_Store
