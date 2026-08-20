@@ -164,6 +164,8 @@ section.blk{counter-increment:sec}
 .sec-head h2{font-size:clamp(21px,1.55vw,27px); letter-spacing:-.02em; line-height:1.16;
   overflow-wrap:break-word; hyphens:auto; text-wrap:pretty}
 .sec-head .label{display:block; margin:12px 0 0; line-height:1.5; max-width:15em}
+.sec-head .label a{text-decoration:none; border-bottom:1px solid var(--line); transition:color .18s, border-color .18s}
+.sec-head .label a:hover{color:var(--accent); border-bottom-color:var(--accent)}
 @media (max-width:1040px){
   section.blk > .wrap{grid-template-columns:1fr; column-gap:0}
   section.blk > .wrap > *{grid-column:1}
@@ -816,7 +818,7 @@ footer a:hover{color:var(--accent)}
 <section class="blk" id="papers">
   <div class="wrap">
     <div class="sec-head rv"><h2>Publications</h2>
-      <span class="label"><a href="https://scholar.google.com/citations?hl=en&amp;user=657rVYAAAAAJ" target="_blank" rel="noopener" style="color:inherit">143 citations &middot; h-index 3 &middot; Google Scholar &rarr;</a></span></div>
+      <span class="label"><a href="https://scholar.google.com/citations?hl=en&amp;user=657rVYAAAAAJ" target="_blank" rel="noopener">143 citations &middot; h&#8209;index 3</a></span></div>
     <div>
       <p class="pub-group">Peer-reviewed journal articles</p>
       <article class="pub rv"><span class="yr">2025</span><div>
@@ -1382,7 +1384,7 @@ footer a:hover{color:var(--accent)}
 <!-- ══════════ RECOGNITION ══════════ -->
 <section class="blk" id="recognition">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Honours &amp; fellowships</h2><span class="label">Fellowships &amp; awards</span></div>
+    <div class="sec-head rv"><h2>Honours &amp; fellowships</h2><span class="label">2015 – 2025</span></div>
     <div class="awards">
       <div class="award rv"><span class="when">Oct 2025</span><h3>IBM Outstanding Innovation Award</h3>
         <p>For the GenAI Document Validation System, DocEval.</p></div>
