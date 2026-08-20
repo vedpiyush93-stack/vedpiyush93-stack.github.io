@@ -7,7 +7,7 @@
 <meta name="description" content="Ved Piyush, PhD (Statistics, University of Nebraska–Lincoln). Uncertainty quantification for deep learning, statistical machine learning for genomics and health, generative AI. Publications, teaching and research software.">
 <meta name="author" content="Ved Piyush">
 <meta property="og:title" content="Ved Piyush — PhD, Statistics">
-<meta property="og:description" content="Uncertainty quantification for deep learning, statistical machine learning for genomics, and generative AI. Candidate for tenure-track positions in Statistics and Data Science.">
+<meta property="og:description" content="Uncertainty quantification for deep learning, statistical machine learning for genomics and health, and generative AI. Publications, teaching and research software.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131316'/%3E%3Cpath d='M4 21 L10 13 L14 17 L20 7 L28 12' fill='none' stroke='%23E0808C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,6 +171,9 @@ section.blk{counter-increment:sec}
   .sec-head::before{display:inline-block; border-bottom:0; padding:0; margin:0 0 6px}
   .sec-head .label{max-width:none}
 }
+/* contact carries no rail head, so it spans both columns and stays on the page grid */
+#contact > .wrap > *{grid-column:1 / -1}
+
 /* alternating ground breaks the uniform scroll rhythm */
 section.blk:nth-of-type(even){background:var(--band)}
 section.blk:nth-of-type(even) .stat,
@@ -1404,8 +1407,8 @@ footer a:hover{color:var(--accent)}
   <div class="wrap">
     <div class="contact-in rv">
       <div>
-        <h2>Currently seeking a<br>faculty appointment.</h2>
-        <p>I am applying for tenure-track positions in Statistics and Data Science. My research sits at the intersection of uncertainty quantification, statistical machine learning for genomics and health, and generative AI — and I am keen to build a group around calibrated prediction. I would welcome a conversation with search committees and prospective collaborators.</p>
+        <h2>What I'd like to<br>work on next.</h2>
+        <p>My research is on prediction that carries honest uncertainty — calibration, prediction intervals, and the statistical machinery behind them — applied to genomics, health, and generative AI systems. I am looking for the next place to do that work, and I would welcome a conversation with anyone building in that space.</p>
       </div>
       <div class="crow">
         <a href="mailto:vedpiyush93@gmail.com"><span class="ck">Email</span><span class="cv">vedpiyush93@gmail.com</span><span class="go">→</span></a>
